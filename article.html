@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healthcare IoT Is Building for the Wrong Patients · Cameron Welsh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top"></div>
+  <div class="wrap">
+    <nav>
+      <a class="home" href="./">Cameron Welsh</a>
+      <div class="links">
+        <a href="./#work">Work</a>
+        <a href="article.html">Article</a>
+        <a href="./#contact">Contact</a>
+      </div>
+    </nav>
+
+    <main class="article">
+      <p class="eyebrow">Opinion · Healthcare IoT</p>
+      <h1>Healthcare IoT Is Building for the Wrong Patients</h1>
+      <p class="byline">Cameron Welsh · December 2026</p>
+
+      <p>I believe too much of the focus in healthcare IoT goes into wearable devices that don't help people as much as focused devices for specific, more life threatening problems would. The people who are the sickest and most desperately need new technology are not the ones buying the newest trendy wearable "health" device. The people who need this attention the most are in hospitals or living with life altering conditions.</p>
+
+      <p>I care about this because I like building things that deal with real problems. My first real IoT project was a sensor system for my basement after it flooded, and it taught me that a device only matters in the moment something actually goes wrong. When I started reading healthcare IoT research for my research class, a lot of what I found kept coming back to wearables.</p>
+
+      <h2>Why everyone builds wearables</h2>
+
+      <p>A lot of the focus lands on wearables for a few reasons. In research, whole models for healthcare IoT get built around small wearable sensors <a class="cite" href="#r1">Baker et al. 2017</a>. In one of the big surveys of the field, a lot of the space goes to remote monitoring at home, like tracking glucose, ECG, and blood pressure <a class="cite" href="#r2">Islam et al. 2015</a>.</p>
+
+      <p>That's not a bad thing. Keeping an eye on your blood sugar or heart from home actually helps people. Wearables are also cheap, easy to test, and there are tons of people who will use them, so it makes sense that researchers and companies go there first. You can build a prototype in your own room and test it on yourself, which is something you can’t do in an ICU.</p>
+
+      <p>There's also a lot of money in it. Companies make wearables because they make so much revenue from them. When you appeal to a huge number of people instead of a specific group in need, you have the potential to make a lot more. The problem is that the easiest thing to build and sell isn't always the thing that saves the most lives.</p>
+
+      <h2>What's actually going on in hospitals</h2>
+
+      <p>Hospitals are where devices have the biggest impact on keeping people alive, and the picture there looks very different.</p>
+
+      <p>Drew et al. recorded every alarm from the monitors in five adult ICUs for 31 days, covering 77 beds and 461 patients. In that one month there were over 2.5 million alarms, which works out to about 187 audible alarms per bed every single day. When they went through more than 12,000 of the heart rhythm alarms by hand, 88.8% of them were false <a class="cite" href="#r3">Drew et al. 2014</a>. If almost 9 out of 10 alarms are wrong, nurses start tuning them out, which means a real emergency could easily be missed.</p>
+
+      <p>What gets me is that these aren't fancy new devices failing. They're the basic monitors every ICU already has. The false alarms come from things like alarm settings that aren't adjusted to the patient, the patient's own conditions, and the limits of the algorithms themselves <a class="cite" href="#r3">Drew et al. 2014</a>. Those sound like problems computer scientists could actually help with.</p>
+
+      <p>On top of that, most of the devices in a hospital room, like pumps, monitors, and ventilators, are separate devices that don't interact with each other <a class="cite" href="#r4">Lee et al. 2012</a>. They could be built to be more modern, like having one device turn on or shut off depending on another device's reading.</p>
+
+      <p>Lee et al. give a perfect example of this. A PCA pump lets a patient give themselves opioid pain medication, but too much can slow their breathing down to the point of respiratory failure. In their design, a pulse oximeter watches the patient's heart rate and oxygen level, and if it looks like their breathing is failing, a controller tells the pump to stop <a class="cite" href="#r4">Lee et al. 2012</a>. There is a successful example of one device looking out for what another device is doing to the patient.</p>
+
+      <p>Of course, this would have to be done safely, like also alerting a nurse or logging the fact that a device's state was changed. Lee et al. even plan for the network failing, like giving the pump a time limit on each dose so it stops on its own if it stops hearing from the controller <a class="cite" href="#r4">Lee et al. 2012</a>. If the devices lose contact with each other, the system should fail in a safe way instead of just carrying on.</p>
+
+      <h2>The case against me</h2>
+
+      <p>There are genuine arguments against this kind of modernization. Hospital devices are heavily regulated, expensive, and hard for researchers to get access to, and getting networked medical devices certified is one of the major challenges Lee et al. point out <a class="cite" href="#r4">Lee et al. 2012</a>. Wearables also reach lots of people who never need to be in a hospital, so they end up helping a lot more people. I understand that it is a lot easier to publish a paper about a smartwatch than to get a hospital to let you plug something new into their patients.</p>
+
+      <p>I still think we should shift our focus. A lot of newer wearables do help many people, but they don't have nearly the same impact that hospital devices have on the people who need help the most.</p>
+
+      <p>To me, shifting focus looks like more research money going to hospital systems and more partnerships between researchers and hospitals, so these systems can be tested where they'd be used. Lee et al. also argue that certification should be planned from the start of a design instead of left for the end <a class="cite" href="#r4">Lee et al. 2012</a>, which could make this process a lot less painful.</p>
+
+      <h2>What my basement taught me</h2>
+
+      <p>My basement monitor works for me because I trust its alerts. That's the opposite of the nurses dealing with constant false alarms.</p>
+
+      <p>If my monitor buzzed my phone a few times a day for nothing, I'd mute it within a week. Then the one time the sump pump actually dies, I'd never know. That's basically what's happening to nurses, except it's a patient instead of a basement. An alarm that goes off all the time for nothing is more noise than it is a safety feature.</p>
+
+      <p>I'd love to do research on devices that share data with each other so they can work smarter with more information. One thing I'd want to try is an alarm that checks a second device before going off, like a heart monitor double checking with the pulse oximeter, so fewer false alarms ever reach nurses.</p>
+
+      <h2>Who this is for</h2>
+
+      <p>Wearables aren't going anywhere, and they shouldn't. But if healthcare IoT is supposed to save lives, the research should focus on the people whose lives are actually on the line. When someone invents a new health focused device in the future, I think they should first prioritize the people whose lives they could save.</p>
+
+      <div class="refs">
+        <h2>References</h2>
+        <ol>
+          <li id="r1">S. B. Baker, W. Xiang, I. Atkinson. “Internet of Things for Smart Healthcare: Technologies, Challenges, and Opportunities.” <em>IEEE Access</em> 5, 2017. <a href="https://doi.org/10.1109/ACCESS.2017.2775180">doi:10.1109/ACCESS.2017.2775180</a></li>
+          <li id="r2">S. M. R. Islam, D. Kwak, M. H. Kabir, M. Hossain, K.-S. Kwak. “The Internet of Things for Health Care: A Comprehensive Survey.” <em>IEEE Access</em> 3, 2015. <a href="https://doi.org/10.1109/ACCESS.2015.2437951">doi:10.1109/ACCESS.2015.2437951</a></li>
+          <li id="r3">B. J. Drew, P. Harris, J. K. Zègre-Hemsey, et al. “Insights into the Problem of Alarm Fatigue with Physiologic Monitor Devices: A Comprehensive Observational Study of Consecutive Intensive Care Unit Patients.” <em>PLOS ONE</em> 9(10), 2014. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4206416/">Full text</a></li>
+          <li id="r4">I. Lee, O. Sokolsky, S. Chen, J. Hatcliff, E. Jee, B. Kim, A. King, M. Mullen-Fortino, S. Park, A. Roederer, K. K. Venkatasubramanian. “Challenges and Research Directions in Medical Cyber-Physical Systems.” <em>Proceedings of the IEEE</em> 100(1), 2012. <a href="https://www.cis.upenn.edu/~lee/20cis640/papers/mcps-ieee.pdf">PDF</a></li>
+        </ol>
+
+      </div>
+    </main>
+
+    <footer>
+      <p><a href="./">← Back to Cameron Welsh</a> · <a href="mailto:cameronbrianwelsh@gmail.com">cameronbrianwelsh@gmail.com</a></p>
+    </footer>
+  </div>
+</body>
+</html>
